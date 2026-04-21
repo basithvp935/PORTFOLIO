@@ -1,0 +1,109 @@
+.experience {
+  background: linear-gradient(180deg, transparent, rgba(193, 255, 0, 0.01) 50%, transparent);
+}
+
+.exp__timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 48px;
+  z-index: 1;
+}
+.exp__timeline::before {
+  content: '';
+  position: absolute;
+  left: 16px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary), rgba(193, 255, 0, 0.1));
+}
+
+.exp__item {
+  position: relative;
+}
+
+.exp__dot {
+  position: absolute;
+  left: -46px; top: 20px;
+  width: 32px; height: 32px;
+  background: #0a0a0a;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 0.85rem;
+  z-index: 1;
+  box-shadow: 0 0 15px rgba(193, 255, 0, 0.2);
+}
+
+.exp__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exp__role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+.exp__company {
+  font-size: 1rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+.exp__badges { display: flex; gap: 8px; }
+
+.exp__meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #737373;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+.exp__meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp__desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.exp__achievements {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.exp__achievements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+.exp__bullet { color: var(--primary); flex-shrink: 0; margin-top: 4px; }
+
+.exp__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .exp__timeline { padding-left: 32px; }
+  .exp__timeline::before { left: 8px; }
+  .exp__dot { left: -38px; width: 28px; height: 28px; }
+}

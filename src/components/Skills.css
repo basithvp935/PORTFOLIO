@@ -1,0 +1,229 @@
+.skills {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+}
+
+.skills__blob {
+  position: absolute;
+  top: 20%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(193, 255, 0, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.skills__main-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+  perspective: 1200px; /* Enable 3D effects for children */
+}
+
+@media (max-width: 992px) {
+  .skills__main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skills__block {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  transform-style: preserve-3d;
+  transition: 
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.skills__block:hover {
+  box-shadow: 0 20px 60px rgba(193, 255, 0, 0.15);
+  border-color: rgba(193, 255, 0, 0.3);
+}
+
+.skills__block-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bg-border);
+  transform: translateZ(20px); /* Lift title in 3D */
+}
+
+/* Knowledge List */
+.skills__knowledge-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.skills__knowledge-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.skills__check-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Coding Skills (Circles) */
+.skills__coding-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+@media (max-width: 576px) {
+  .skills__coding-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skills__circular {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.skills__circular-box {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.skills__circular-box svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.circle-bg {
+  fill: none;
+  stroke: var(--bg-border);
+  stroke-width: 8;
+}
+
+.circle-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 283; /* 2 * PI * R */
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.skills__circular-pct {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skills__circular-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Languages Skills (Dots) */
+.skills__languages-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skills__dot-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.skills__dot-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skills__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.skills__dot {
+  width: 10px;
+  height: 10px;
+  background: var(--bg-border);
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.skills__dot.active {
+  background: var(--primary);
+  box-shadow: 0 0 8px rgba(193, 255, 0, 0.4);
+}
+
+/* Design Skills (Bars) */
+.skills__design-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skills__design-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skills__design-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skills__design-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.skills__design-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+.skills__bar {
+  height: 8px;
+  background: var(--bg-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skills__bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 4px;
+}
