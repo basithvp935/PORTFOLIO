@@ -124,6 +124,9 @@
 }
 
 .navbar__link {
+  background: none;
+  border: none;
+  cursor: pointer;
   padding: 8px 12px;
   color: var(--text-secondary);
   text-decoration: none;
@@ -134,6 +137,16 @@
   border-radius: 100px;
   transition: all 0.3s ease;
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-icon-mini {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--primary);
 }
 
 .navbar__link:hover { color: var(--text-primary); }
@@ -141,6 +154,19 @@
 .navbar__link.active {
   background: rgba(193, 255, 0, 0.1);
   color: var(--primary) !important;
+}
+
+.navbar__mobile-link {
+  background: none;
+  border: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
 }
 
 /* Actions */
@@ -250,26 +276,45 @@
 
 @media (max-width: 1200px) {
   .navbar__logo-text { display: none; }
-  .navbar__pill--left { padding: 6px; }
+  .navbar__pill--logo { padding: 6px; }
 }
 
 @media (max-width: 1050px) {
-  .navbar__pill--center { display: none; }
+  .navbar__pill--links { display: none; }
+  .navbar__inner { grid-template-columns: 1fr auto; justify-content: space-between; }
+  .navbar__pill--logo { justify-self: start; }
+  .navbar__pill--actions { justify-self: end; }
 }
 
 @media (max-width: 768px) {
   .navbar__socials, .navbar__divider { display: none; }
   .navbar__hamburger { display: block; }
-  .navbar__pill--right { gap: 4px; padding: 6px 8px; }
-}
-
-@media (max-width: 480px) {
-  .navbar__resume-btn span { display: none; }
-  .navbar__resume-btn { padding: 10px; }
+  .navbar__pill--actions { gap: 4px; padding: 6px 8px; }
 }
 
 @media (max-width: 480px) {
   .navbar { top: 10px; width: calc(100% - 20px); }
   .navbar__resume-btn span { display: none; }
   .navbar__resume-btn { padding: 10px; }
+}
+
+/* Mobile Menu Styles */
+.navbar__mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-surface);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+}
+
+.navbar__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }

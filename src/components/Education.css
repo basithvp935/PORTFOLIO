@@ -61,3 +61,14 @@
   font-size: 0.88rem;
 }
 .edu__highlights li span { color: var(--accent); flex-shrink: 0; }
+
+@media (max-width: 480px) {
+  .edu__grid {
+    grid-template-columns: 1fr;
+  }
+  .edu__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

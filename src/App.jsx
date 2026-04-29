@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Resume from './components/Resume'
-
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ParticleBackground from './components/ParticleBackground'
@@ -32,13 +32,18 @@ function App() {
       <ParticleBackground theme={theme} />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
-        <Hero />
-        <About />
-        <Resume />
-        <Skills />
-        <Projects />
-
-        <Contact />
+        <Routes>
+          <Route path="/" element={
+            <>
+              <Hero />
+              <About />
+              <Resume />
+              <Skills />
+              <Projects />
+              <Contact />
+            </>
+          } />
+        </Routes>
       </main>
       <Footer />
     </div>

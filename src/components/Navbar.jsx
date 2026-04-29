@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { FiMenu, FiX, FiDownload, FiSun, FiMoon, FiCode, FiGithub, FiLinkedin, FiInstagram, FiMail, FiGrid } from 'react-icons/fi'
 import { personal } from '../data'
 import './Navbar.css'
 
 const links = [
-  { label: 'Home', href: '#hero' },
+  { label: 'Home', href: '/', isRoute: true },
   { label: 'About', href: '#about' },
   { label: 'Resume', href: '#resume' },
   { label: 'Skills', href: '#skills' },
@@ -16,7 +17,9 @@ const links = [
 export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('#hero')
+  const [active, setActive] = useState('/')
+  const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -24,11 +27,25 @@ export default function Navbar({ theme, toggleTheme }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNav = (href) => {
-    setActive(href)
+  const handleNav = (l) => {
     setOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (l.isRoute) {
+      setActive(l.href)
+      navigate(l.href)
+      window.scrollTo(0, 0)
+    } else {
+      if (location.pathname !== '/') {
+        navigate('/')
+        setTimeout(() => {
+          const el = document.querySelector(l.href)
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }, 100)
+      } else {
+        const el = document.querySelector(l.href)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }
+      setActive(l.href)
+    }
   }
 
   return (
@@ -55,14 +72,14 @@ export default function Navbar({ theme, toggleTheme }) {
             </div>
             <nav className="navbar__links">
               {links.map((l) => (
-                <a
+                <button
                   key={l.href}
                   className={`navbar__link${active === l.href ? ' active' : ''}`}
-                  href={l.href}
-                  onClick={(e) => { e.preventDefault(); handleNav(l.href) }}
+                  onClick={() => handleNav(l)}
                 >
+                  {l.icon && <span className="nav-icon-mini">{l.icon}</span>}
                   {l.label}
-                </a>
+                </button>
               ))}
             </nav>
           </div>
@@ -121,19 +138,18 @@ export default function Navbar({ theme, toggleTheme }) {
           >
             <nav className="navbar__mobile-links">
               {links.map((l, i) => (
-                <motion.a
+                <motion.button
                   key={l.href}
                   className="navbar__mobile-link"
-                  href={l.href}
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.07 }}
-                  onClick={(e) => { e.preventDefault(); handleNav(l.href) }}
+                  onClick={() => handleNav(l)}
                 >
                   {l.label}
-                </motion.a>
+                </motion.button>
               ))}
-              <a className="btn btn-primary" href={personal.resume} download>
+              <a className="btn btn-primary" href={personal.resume} download style={{ display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>
                 <FiDownload /> Download Resume
               </a>
             </nav>

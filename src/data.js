@@ -206,5 +206,13 @@ export const education = [
     ],
   },
 ];
-
-
+export const studentData = [
+  { id: 1, name: "Arjun Sharma", roll: "22CS01", department: "Computer Science", attendance: 95, status: "Present", lastSeen: "09:00 AM" },
+  { id: 2, name: "Sneha Reddy", roll: "22CS02", department: "Computer Science", attendance: 88, status: "Absent", lastSeen: "Yesterday" },
+  { id: 3, name: "Vikram Singh", roll: "22CS03", department: "Computer Science", attendance: 92, status: "Present", lastSeen: "08:45 AM" },
+  { id: 4, name: "Priya Patel", roll: "22CS04", department: "Electronics", attendance: 97, status: "Present", lastSeen: "09:15 AM" },
+  { id: 5, name: "Rohan Gupta", roll: "22CS05", department: "Electronics", attendance: 85, status: "Absent", lastSeen: "Yesterday" },
+  { id: 6, name: "Ananya Iyer", roll: "22CS06", department: "Mechanical", attendance: 91, status: "Present", lastSeen: "09:05 AM" },
+  { id: 7, name: "Zaid Khan", roll: "22CS07", department: "Mechanical", attendance: 89, status: "Present", lastSeen: "08:30 AM" },
+  { id: 8, name: "Ishita Bose", roll: "22CS08", department: "Civil", attendance: 94, status: "Present", lastSeen: "09:10 AM" }
+];

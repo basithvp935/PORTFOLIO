@@ -227,3 +227,12 @@
   background: var(--primary);
   border-radius: 4px;
 }
+
+@media (max-width: 480px) {
+  .skills__knowledge-list {
+    grid-template-columns: 1fr;
+  }
+  .skills__block {
+    padding: 20px;
+  }
+}

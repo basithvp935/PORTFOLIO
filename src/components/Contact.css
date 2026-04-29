@@ -131,4 +131,6 @@
 }
 @media (max-width: 500px) {
   .contact__form-row { grid-template-columns: 1fr; }
+  .contact__info-card { padding: 24px; }
+  .contact__detail { padding: 8px; }
 }

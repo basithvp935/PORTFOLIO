@@ -178,3 +178,8 @@
 @media (max-width: 800px) {
   .projects__grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .projects__card { padding: 20px; }
+  .projects__title { font-size: 1.3rem; }
+}
